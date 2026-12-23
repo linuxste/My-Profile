@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>Stefano // Gym Tracker</title>
 <link rel="icon" type="image/png" href="https://linuxste.github.io/My-Profile/icon_gym.png">
 <link rel="apple-touch-icon" sizes="180x180" href="https://linuxste.github.io/My-Profile/icon_gym.png">
@@ -126,8 +126,8 @@
   /* mode cycle button */
   .mode-btn {
     background: var(--surface);
-    border: 1px solid var(--border);
-    color: var(--text-dim);
+    border: 1px solid var(--border-hi);
+    color: var(--text-mid);
     font-family: 'Press Start 2P', monospace;
     font-size: 5px;
     letter-spacing: 1px;
@@ -139,9 +139,9 @@
     -webkit-tap-highlight-color: transparent;
     line-height: 1.6;
   }
-  .session-a .mode-btn:hover, .session-a .mode-btn.active { border-color: var(--c-a); color: var(--c-a); }
-  .session-b .mode-btn:hover, .session-b .mode-btn.active { border-color: var(--c-b); color: var(--c-b); }
-  .session-r .mode-btn:hover, .session-r .mode-btn.active { border-color: var(--c-r); color: var(--c-r); }
+  .session-a .mode-btn:hover, .session-a .mode-btn:active { border-color: var(--c-a); color: var(--c-a); }
+  .session-b .mode-btn:hover, .session-b .mode-btn:active { border-color: var(--c-b); color: var(--c-b); }
+  .session-r .mode-btn:hover, .session-r .mode-btn:active { border-color: var(--c-r); color: var(--c-r); }
 
   /* controls grid */
   .ex-controls { display: grid; gap: 8px; }
@@ -209,6 +209,7 @@
     letter-spacing: 1px; padding: 7px 10px; cursor: pointer; transition: all 0.2s;
   }
   .reset-btn:hover { border-color: var(--red); color: var(--red); }
+  * { touch-action: manipulation; }
 </style>
 </head>
 <body>
@@ -283,8 +284,8 @@ const SESSIONS = {
       { id: 'b_legcurl',  name: 'LEG CURL',             wStep: 1, sStep: 1, rStep: 1,  defW: 35, defS: 3, defR: 12, defMode: 0 },
       { id: 'b_shoulder', name: 'DB SHOULDER PRESS',    wStep: 1, sStep: 1, rStep: 1,  defW: 16, defS: 4, defR: 10, defMode: 0 },
       { id: 'b_lateral',  name: 'LYING LATERAL RAISE',  wStep: 1,   sStep: 1, rStep: 1,  defW: 8,  defS: 3, defR: 15, defMode: 0 },
-      { id: 'b_extra1',   name: '+ ADD EXERCISE',       wStep: 1, sStep: 1, rStep: 1,  defW: 0,  defS: 3, defR: 10, defMode: 0 },
-      { id: 'b_extra2',   name: '+ ADD EXERCISE',       wStep: 1, sStep: 1, rStep: 1,  defW: 0,  defS: 3, defR: 10, defMode: 0 },
+      { id: 'b_extra1',   name: '',       wStep: 1, sStep: 1, rStep: 1,  defW: 0,  defS: 3, defR: 10, defMode: 0 },
+      { id: 'b_extra2',   name: '',       wStep: 1, sStep: 1, rStep: 1,  defW: 0,  defS: 3, defR: 10, defMode: 0 },
       { id: 'b_core',     name: 'CORE',                 wStep: 1, sStep: 1, rStep: 5,  defW: 0,  defS: 3, defR: 30, defMode: 2 },
     ]
   },
@@ -295,11 +296,11 @@ const SESSIONS = {
       { id: 'r_calfpress', name: 'CALF PRESS',                wStep: 1, sStep: 1, rStep: 1, defW: 0, defS: 3, defR: 15, defMode: 0 },
       { id: 'r_gastroc',   name: 'GASTROC / GINOCCHIO TESO', wStep: 1, sStep: 1, rStep: 1, defW: 0, defS: 3, defR: 30, defMode: 2 },
       { id: 'r_soleo',     name: 'SOLEO / GINOCCHIO FLESSO', wStep: 1, sStep: 1, rStep: 1, defW: 0, defS: 3, defR: 30, defMode: 2 },
-      { id: 'r_extra1',    name: '+ ADD EXERCISE',           wStep: 1, sStep: 1, rStep: 1, defW: 0, defS: 3, defR: 10, defMode: 0 },
-      { id: 'r_extra2',    name: '+ ADD EXERCISE',           wStep: 1, sStep: 1, rStep: 1, defW: 0, defS: 3, defR: 10, defMode: 0 },
-      { id: 'r_extra3',    name: '+ ADD EXERCISE',           wStep: 1, sStep: 1, rStep: 1, defW: 0, defS: 3, defR: 10, defMode: 0 },
-      { id: 'r_extra4',    name: '+ ADD EXERCISE',           wStep: 1, sStep: 1, rStep: 1, defW: 0, defS: 3, defR: 10, defMode: 0 },
-      { id: 'r_extra5',    name: '+ ADD EXERCISE',           wStep: 1, sStep: 1, rStep: 1, defW: 0, defS: 3, defR: 10, defMode: 0 },
+      { id: 'r_extra1',    name: '',           wStep: 1, sStep: 1, rStep: 1, defW: 0, defS: 3, defR: 10, defMode: 0 },
+      { id: 'r_extra2',    name: '',           wStep: 1, sStep: 1, rStep: 1, defW: 0, defS: 3, defR: 10, defMode: 0 },
+      { id: 'r_extra3',    name: '',           wStep: 1, sStep: 1, rStep: 1, defW: 0, defS: 3, defR: 10, defMode: 0 },
+      { id: 'r_extra4',    name: '',           wStep: 1, sStep: 1, rStep: 1, defW: 0, defS: 3, defR: 10, defMode: 0 },
+      { id: 'r_extra5',    name: '',           wStep: 1, sStep: 1, rStep: 1, defW: 0, defS: 3, defR: 10, defMode: 0 },
     ]
   }
 };
@@ -349,10 +350,10 @@ function cycleMode(exId) {
 function saveName(exId, value) {
   const names   = loadC(activeSession);
   const cleaned = value.toUpperCase().trim();
-  if (cleaned) {
+  if (cleaned && cleaned !== '+ ADD EXERCISE') {
     names[exId] = cleaned;
   } else {
-    delete names[exId]; // empty input reverts to config default
+    delete names[exId]; // empty input (or leftover placeholder text) reverts to config default
   }
   saveC(activeSession, names);
   flash();
@@ -389,6 +390,10 @@ function flash() {
   window._ft = setTimeout(() => el.classList.remove('show'), 1500);
 }
 
+const esc = str => String(str)
+  .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+  .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+
 const fmtW = v => Number.isInteger(v) ? `${v}kg` : `${v.toFixed(1)}kg`;
 
 // ── RENDER ────────────────────────────────────────────────────────
@@ -404,7 +409,8 @@ function renderAll() {
     const w           = saved.w !== undefined ? saved.w : ex.defW;
     const s           = saved.s !== undefined ? saved.s : ex.defS;
     const r           = saved.r !== undefined ? saved.r : ex.defR;
-    const displayName = names[ex.id] || ex.name;
+    const savedName   = names[ex.id] === '+ ADD EXERCISE' ? '' : names[ex.id];
+    const displayName = savedName || ex.name;
     const modeIdx     = modes[ex.id] !== undefined ? modes[ex.id] : ex.defMode;
     const mode        = MODES[modeIdx];
     const colClass    = mode.hasW ? 'three-col' : 'two-col';
@@ -424,11 +430,11 @@ function renderAll() {
     <div class="ex-row session-${cfg.color}">
       <div class="ex-top">
         <input class="ex-name-input"
-               value="${displayName}"
+               value="${esc(displayName)}"
                onblur="saveName('${ex.id}', this.value)"
                onkeydown="if(event.key==='Enter') this.blur()"
                placeholder="+ ADD EXERCISE">
-        <button class="mode-btn active" onclick="cycleMode('${ex.id}')">${mode.label}</button>
+        <button class="mode-btn" onclick="cycleMode('${ex.id}')">${mode.label}</button>
       </div>
       <div class="ex-controls ${colClass}">
         ${weightCol}
@@ -456,6 +462,12 @@ function renderAll() {
 }
 
 renderAll();
+</script>
+<script>
+// stop pinch zoom (iOS Safari ignores user-scalable=no for pinch)
+['gesturestart','gesturechange','gestureend'].forEach(function(e){
+  document.addEventListener(e, function(ev){ ev.preventDefault(); });
+});
 </script>
 </body>
 </html>

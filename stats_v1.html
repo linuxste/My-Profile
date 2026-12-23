@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>Stefano // Character Stats</title>
 <link rel="icon" href="icon_stats.png">
 <link rel="apple-touch-icon" href="icon_stats.png">
@@ -124,6 +124,7 @@
   .hp-bar { display:flex; gap:2px; }
   .hp-pip { width:8px; height:8px; background:var(--accent3); box-shadow:0 0 4px var(--accent3); }
   .hp-pip.empty { background:rgba(240,74,122,0.15); box-shadow:none; }
+  * { touch-action: manipulation; }
 </style>
 </head>
 <body>
@@ -368,5 +369,11 @@
   });
 </script>
 
+<script>
+// stop pinch zoom (iOS Safari ignores user-scalable=no for pinch)
+['gesturestart','gesturechange','gestureend'].forEach(function(e){
+  document.addEventListener(e, function(ev){ ev.preventDefault(); });
+});
+</script>
 </body>
 </html>

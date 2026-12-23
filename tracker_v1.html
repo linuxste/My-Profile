@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>Stefano // Monthly Tracker</title>
 <link rel="icon" href="icon_tracker.png">
 <link rel="apple-touch-icon" href="icon_tracker.png">
@@ -325,6 +325,7 @@
     transition: all 0.2s;
   }
   .reset-btn:hover { border-color: #e07b7b; color: #e07b7b; }
+  * { touch-action: manipulation; }
 </style>
 </head>
 <body>
@@ -597,6 +598,12 @@ document.getElementById('next').onclick = () => {
 };
 
 renderAll();
+</script>
+<script>
+// stop pinch zoom (iOS Safari ignores user-scalable=no for pinch)
+['gesturestart','gesturechange','gestureend'].forEach(function(e){
+  document.addEventListener(e, function(ev){ ev.preventDefault(); });
+});
 </script>
 </body>
 </html>
