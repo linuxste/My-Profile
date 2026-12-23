@@ -133,21 +133,23 @@ function has(x){return x!=null&&x!=='';}
 /* ---------- seed data (from our conversations) ---------- */
 function seed(){
   return {
-    v:3,
+    v:4,
     car:{model:'BMW 118i F40 M Sport',engine:'B38 1.5 turbo, 3 cyl petrol',gearbox:'AISIN automatic',wheels:'18 inch',registered:'2022-11',vin:'',plate:'',ratePerYear:16500},
     odo:[{d:'2026-04-01',km:60000,approx:true},{d:'2026-11-01',km:65000,approx:true}],
     reminders:[
-      {id:'oil',ico:'\ud83d\udee2\ufe0f',name:'Engine oil + filter',cat:'Service',everyKm:15000,everyMonths:12,lastKm:null,lastDate:null,note:'Suggested interval, more conservative than BMW own CBS. Check the BMW app Service section. Oil: BMW LL-17 0W-20. Last change not logged yet: tap DONE or EDIT.'},
+      {id:'vcheck',src:'bmw',ico:'\ud83d\udd0d',name:'Vehicle check',cat:'Service',everyKm:60000,everyMonths:48,atKm:127400,dueDate:'2030-06-01',monthOnly:true,lastKm:null,lastDate:null,note:'BMW app (23 Dec 2026): due June 2030 or in 60,000 km. The km target is estimated from that.'},
+      {id:'tyF',src:'bmw',ico:'\ud83d\udede',name:'Tyre service, front',cat:'Tyres',appOk:true,appDate:'2026-12-23',note:'Status from the BMW app.'},
+      {id:'tyR',src:'bmw',ico:'\ud83d\udede',name:'Tyre service, rear',cat:'Tyres',appOk:true,appDate:'2026-12-23',note:'Status from the BMW app.'},
+      {id:'oil',src:'bmw',ico:'\ud83d\udee2\ufe0f',name:'Engine oil + filter',cat:'Service',everyKm:30000,everyMonths:24,atKm:95400,dueDate:'2028-06-01',monthOnly:true,lastKm:null,lastDate:null,note:'BMW app (23 Dec 2026): due June 2028 or in 28,000 km. The km target is estimated from that, edit it with your real odometer. Oil: BMW LL-17 0W-20.'},
       {id:'rot',ico:'\ud83d\udede',name:'Tyre rotation',cat:'Tyres',everyKm:8000,lastKm:65000,lastDate:'2026-11-01',note:'Every 8-10k km, front to back on the same side only. First one around May-Jun 2027.'},
       {id:'press',ico:'\ud83d\udca8',name:'Tyre pressure (cold)',cat:'Tyres',everyMonths:1,lastKm:null,lastDate:null,note:'Check cold, once a month. Log it in TYRES.'},
       {id:'align',ico:'\ud83e\udded',name:'Wheel alignment (KDS)',cat:'Tyres',everyMonths:12,lastKm:65000,lastDate:'2026-11-01',note:'Done Nov 2026. Ask for the before/after report.'},
-      {id:'rev',ico:'\ud83d\udccb',name:'Revisione (inspection)',cat:'Admin',everyMonths:24,lastKm:65000,lastDate:'2026-11-01',note:'First one done Nov 2026, then every 2 years.'},
+      {id:'rev',src:'bmw',ico:'\ud83d\udccb',name:'Revisione (exhaust gas inspection)',cat:'Admin',everyMonths:24,dueDate:'2028-11-01',monthOnly:true,lastKm:65000,lastDate:'2026-11-01',note:'BMW app (23 Dec 2026): due Nov 2028.'},
       {id:'lojack',ico:'\ud83d\udce1',name:'LoJack SVR renewal',cat:'Admin',everyMonths:12,lastKm:null,lastDate:'2025-11-30',note:'Service expires every November. Still to renew in Dec 2026: tap DONE once renewed.'},
       {id:'gbox',ico:'\u2699\ufe0f',name:'Gearbox oil (AISIN)',cat:'Service',atKm:80000,warnKm:60000,note:'Suggested window 60-80k km, not from BMW documents. Confirm with the workshop.'},
       {id:'belt',ico:'\u26d3\ufe0f',name:'Accessory belt (inspect)',cat:'Service',atKm:100000,warnKm:80000,note:'Inspect around 80-100k km, replace only if worn or cracked (suggested, not BMW-verified). Not covered by Service Inclusive.'},
-      {id:'brakef',ico:'\ud83d\uded1',name:'Brake fluid',cat:'Service',everyMonths:24,lastKm:null,lastDate:null,note:'Suggested: BMW is time-based (24 months, the first one can be 36). Check the BMW app for your due date.'},
+      {id:'brakef',src:'bmw',ico:'\ud83d\uded1',name:'Brake fluid',cat:'Service',everyMonths:24,dueDate:'2027-11-01',monthOnly:true,lastKm:null,lastDate:null,note:'BMW app (23 Dec 2026): due Nov 2027.'},
       {id:'wipers',ico:'\ud83c\udf27\ufe0f',name:'Wiper blades',cat:'Accessories',everyMonths:12,lastKm:null,lastDate:null,note:'Bosch Aerotwin A818S (front), A351H (rear).'},
-      {id:'cabin',ico:'\ud83c\udf2c\ufe0f',name:'Cabin filter',cat:'Service',everyMonths:12,everyKm:20000,lastKm:null,lastDate:null,note:'Suggested interval. The BMW microfilter is often about every 2 years. Check the BMW app.'},
       {id:'sd',ico:'\ud83d\udcf9',name:'Dashcam SD format',cat:'Accessories',everyMonths:1,lastKm:null,lastDate:null,note:'Nextbase 622GW. Good habit: format the card in the camera regularly.'},
       {id:'ins',ico:'\ud83d\udee1\ufe0f',name:'Insurance renewal',cat:'Admin',everyMonths:12,lastKm:null,lastDate:null,note:'Set your last renewal date.'},
       {id:'bollo',ico:'\ud83e\uddfe',name:'Bollo (road tax)',cat:'Admin',everyMonths:12,lastKm:null,lastDate:null,note:'Set your last payment date.'}
@@ -172,7 +174,7 @@ function seed(){
 }
 var S=load();
 function load(){
-  try{var raw=localStorage.getItem(KEY);if(raw){var o=JSON.parse(raw);var d=seed();if(!o.v||o.v<2){(o.issues||[]).forEach(function(i){if(i.id==='i1'&&i.title==='Ticking from tailgate area on cobbles'){var n=seed().issues[0];for(var k in n)i[k]=n[k];}});o.v=2;}if(o.v<3){var NM={"oil": {"old": "BMW LL-17 0W-20. Every 15-20k km or 12 months. Last change not logged yet: tap DONE or EDIT.", "note": "Suggested interval, more conservative than BMW own CBS. Check the BMW app Service section. Oil: BMW LL-17 0W-20. Last change not logged yet: tap DONE or EDIT."}, "gbox": {"old": "Window 60-80k km.", "note": "Suggested window 60-80k km, not from BMW documents. Confirm with the workshop."}, "belt": {"old": "Replace around 80-100k km. Not covered by Service Inclusive. (Timing is a chain, not a belt.)", "note": "Inspect around 80-100k km, replace only if worn or cracked (suggested, not BMW-verified). Not covered by Service Inclusive."}, "brakef": {"old": "Typical 2-year interval. No date logged yet.", "note": "Suggested: BMW is time-based (24 months, the first one can be 36). Check the BMW app for your due date."}, "cabin": {"old": "Suggested interval, edit as needed.", "note": "Suggested interval. The BMW microfilter is often about every 2 years. Check the BMW app."}};(o.reminders||[]).forEach(function(r){var m=NM[r.id];if(m&&r.note===m.old){r.note=m.note;if(r.id==='belt'&&r.name==='Accessory belt')r.name='Accessory belt (inspect)';}});o.v=3;}for(var k in d){if(o[k]===undefined)o[k]=d[k];}return o;}}catch(e){}
+  try{var raw=localStorage.getItem(KEY);if(raw){var o=JSON.parse(raw);var d=seed();if(!o.v||o.v<2){(o.issues||[]).forEach(function(i){if(i.id==='i1'&&i.title==='Ticking from tailgate area on cobbles'){var n=seed().issues[0];for(var k in n)i[k]=n[k];}});o.v=2;}if(o.v<3){var NM={"oil": {"old": "BMW LL-17 0W-20. Every 15-20k km or 12 months. Last change not logged yet: tap DONE or EDIT.", "note": "Suggested interval, more conservative than BMW own CBS. Check the BMW app Service section. Oil: BMW LL-17 0W-20. Last change not logged yet: tap DONE or EDIT."}, "gbox": {"old": "Window 60-80k km.", "note": "Suggested window 60-80k km, not from BMW documents. Confirm with the workshop."}, "belt": {"old": "Replace around 80-100k km. Not covered by Service Inclusive. (Timing is a chain, not a belt.)", "note": "Inspect around 80-100k km, replace only if worn or cracked (suggested, not BMW-verified). Not covered by Service Inclusive."}, "brakef": {"old": "Typical 2-year interval. No date logged yet.", "note": "Suggested: BMW is time-based (24 months, the first one can be 36). Check the BMW app for your due date."}, "cabin": {"old": "Suggested interval, edit as needed.", "note": "Suggested interval. The BMW microfilter is often about every 2 years. Check the BMW app."}};(o.reminders||[]).forEach(function(r){var m=NM[r.id];if(m&&r.note===m.old){r.note=m.note;if(r.id==='belt'&&r.name==='Accessory belt')r.name='Accessory belt (inspect)';}});o.v=3;}if(o.v<4){var NS={};seed().reminders.forEach(function(r){NS[r.id]=r;});o.reminders=(o.reminders||[]).filter(function(r){return !(r.id==='cabin'&&!r.lastDate);});var have={};o.reminders=o.reminders.map(function(r){have[r.id]=1;if(NS[r.id]&&NS[r.id].src==='bmw'){if(r.lastDate&&r.id!=='rev'){r.src='bmw';return r;}return JSON.parse(JSON.stringify(NS[r.id]));}return r;});['vcheck','tyF','tyR'].forEach(function(id){if(!have[id])o.reminders.push(JSON.parse(JSON.stringify(NS[id])));});o.v=4;}for(var k in d){if(o[k]===undefined)o[k]=d[k];}return o;}}catch(e){}
   return seed();
 }
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
@@ -213,8 +215,9 @@ function evalR(r){
     if(kmLeft>0){s+='('+nf(kmLeft)+' left, est. '+mfmt(addDays(t,Math.round(kmLeft/kpd)))+')';}else{s+='('+nf(-kmLeft)+' km over)';}
     parts.push(s);
   }
-  if(dueDate){parts.push(dfmt(dueDate)+' ('+(dayLeft>=0?dayLeft+' d left':(-dayLeft)+' d over')+')');}
+  if(dueDate){parts.push((r.monthOnly?mfmt(dueDate):dfmt(dueDate))+' ('+(dayLeft>=0?dayLeft+' d left':(-dayLeft)+' d over')+')');}
   var line=parts.length?'Due: '+parts.join(' or '):'Set last done date/km or a target to start tracking';
+  if(status==='unset'&&r.appOk){status='ok';pct=0;line='BMW app: OK'+(r.appDate?' (checked '+dfmt(r.appDate)+')':'');}
   var last='';
   if(r.lastDate||has(r.lastKm)){last='Last: '+(r.lastDate?dfmt(r.lastDate):'?')+(has(r.lastKm)?' at '+nf(r.lastKm)+' km':'');}
   return {status:status,pct:pct,urgency:urgency,line:line,last:last,dueKm:dueKm,dueDate:dueDate};
@@ -231,8 +234,7 @@ function logService(e){
     if(r&&(!r.lastDate||e.d>=r.lastDate)){
       r.lastDate=e.d;
       r.lastKm=e.km!=null?e.km:Math.round(curOdo()/100)*100;
-      if(has(r.atKm)&&!has(r.everyKm))r.atKm=null;
-      if(has(r.everyMonths))r.dueDate=null;
+      r.atKm=null;r.dueDate=null;r.monthOnly=false;r.appOk=false;
     }
   }
   bumpOdo(e.km,e.d);
@@ -285,6 +287,8 @@ function remFields(){return [
   {k:'atKm',label:'OR FIXED TARGET (KM)',t:'number'},
   {k:'warnKm',label:'WARN FROM (KM, with fixed target)',t:'number'},
   {k:'dueDate',label:'OR FIXED DUE DATE',t:'date'},
+  {k:'monthOnly',label:'Show due date as month only',t:'check'},
+  {k:'appOk',label:'BMW app status OK (no due date)',t:'check'},
   {k:'cat',label:'COST CATEGORY',t:'select',opts:CATS.map(function(c){return [c,c];})},
   {k:'note',label:'NOTE',t:'textarea'}
 ];}
@@ -341,16 +345,15 @@ function rDash(){
   items.forEach(function(x){if(x.e.status==='unset')return;n++;sc+=x.e.status==='ok'?1:(x.e.status==='soon'?0.6:0);});
   var hp=n?Math.round(sc/n*100):100;
   var over=items.filter(function(x){return x.e.status==='over';}).length,soon=items.filter(function(x){return x.e.status==='soon';}).length;
-  var h='<div class="rnote" style="margin-bottom:10px">Km figures are estimates (~'+nf(kpd*365)+' km/yr, '+esc(kr.src)+'). The BMW app has the real odometer: type the km when you log a service, fill-up or pressure check and the estimates reset.</div>';
+  var h='<div class="rnote" style="margin-bottom:10px">Km figures are estimates (~'+nf(kpd*365)+' km/yr, '+esc(kr.src)+'). The BMW app is the official reference for service dates and the real odometer.</div>';
   h+='<div class="card"><div class="hp"><b>UPKEEP</b><div class="bar"><i class="'+(hp>=80?'':(hp>=50?'soon':'over'))+'" style="width:'+hp+'%"></i></div><b style="color:var(--teal)">'+hp+'%</b></div>'
     +'<div class="rnote">'+over+' overdue, '+soon+' due soon, '+(items.length-over-soon-items.filter(function(x){return x.e.status==='unset';}).length)+' ok</div></div>';
   h+='<div class="sec">// UPCOMING MAINTENANCE</div>';
-  var active=items.filter(function(x){return x.e.status!=='unset';}),unset=items.filter(function(x){return x.e.status==='unset';});
-  h+=active.map(function(x){return remCard(x.r,x.e);}).join('');
-  if(unset.length){
-    h+='<div class="sec">// TO CONFIGURE</div>';
-    h+=unset.map(function(x){return remCard(x.r,x.e);}).join('');
-  }
+  var act=items.filter(function(x){return x.e.status!=='unset';}),unset=items.filter(function(x){return x.e.status==='unset';});
+  var bm=act.filter(function(x){return x.r.src==='bmw';}),ow=act.filter(function(x){return x.r.src!=='bmw';});
+  h+='<div class="sec">// BMW APP SERVICES</div>'+bm.map(function(x){return remCard(x.r,x.e);}).join('');
+  if(ow.length)h+='<div class="sec">// MY OWN REMINDERS</div>'+ow.map(function(x){return remCard(x.r,x.e);}).join('');
+  if(unset.length)h+='<div class="sec">// TO CONFIGURE</div>'+unset.map(function(x){return remCard(x.r,x.e);}).join('');
   h+='<button class="btn wide" onclick="addR()">+ ADD REMINDER</button>';
   return h;
 }
@@ -581,12 +584,19 @@ function rInfo(){
    +kv('Registered',c.registered?(function(){var p=c.registered.split('-');return p[1]?MON[Number(p[1])-1]+' '+p[0]:c.registered;})():'-')
    +kv('VIN',c.vin||'-')+kv('Plate',c.plate||'-')+kv('Yearly km (default)',nf(c.ratePerYear||0))
    +'<div class="rb"><button class="btn" onclick="editCar()">EDIT CAR FILE</button></div></div>';
+  h+=refCard('BMW APP LIST (23 DEC 2026)',[
+    'Tyre service rear: OK. Tyre service front: OK.',
+    'Brake fluid: Nov 2027.',
+    'Engine oil: June 2028 or in 28,000 km.',
+    'Exhaust gas inspection (revisione): Nov 2028.',
+    'Vehicle check: June 2030 or in 60,000 km.'
+  ]);
   h+=refCard('SPECS &amp; FLUIDS',[
     'Cluster: digital (DKOMBI4). Parked in a private garage about 90% of the time.',
-    'Oil: BMW LL-17 0W-20. Premium petrol. My suggested interval is 15k km or 12 months; BMW CBS allows longer, so check the BMW app.',
+    'Oil: BMW LL-17 0W-20, premium petrol. Next oil service per BMW app: June 2028 or in 28,000 km (23 Dec 2026).',
     'Tyres: Michelin CrossClimate 3 Sport 225/40 R18. Pressure monthly, cold. Alignment yearly.',
     'Wipers: Bosch Aerotwin A818S (front), A351H (rear).',
-    'Revisione: first at 4 years (Nov 2026), then every 2 years (next Nov 2028).'
+    'Revisione: first at 4 years (Nov 2026), then every 2 years (BMW app: next Nov 2028).'
   ]);
   h+=refCard('B38 WATCHLIST',[
     'Wastegate rattle.',
