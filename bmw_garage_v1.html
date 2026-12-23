@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>BMW Garage</title>
+<link rel="icon" type="image/png" sizes="180x180" href="https://linuxste.github.io/My-Profile/icon_bmw.png">
+<link rel="apple-touch-icon" sizes="180x180" href="https://linuxste.github.io/My-Profile/icon_bmw.png">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap');
+:root{--bg:#060810;--panel:#0b0f1c;--border:#1c2540;--border-hi:#2e4070;--teal:#4af0c4;--pink:#f04a7a;--gold:#f0c84a;--blue:#4a9af0;--text:#c8d4f0;--text-mid:#7a8ab0;--text-dim:#4a5578}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--text);font-family:'VT323',monospace;font-size:20px;line-height:1.2;min-height:100vh;padding:14px 12px 70px;background-image:repeating-linear-gradient(0deg,rgba(255,255,255,.015) 0 1px,transparent 1px 3px)}
+.wrap{max-width:480px;margin:0 auto}
+h1{font-family:'Press Start 2P',monospace;font-size:16px;color:var(--teal);letter-spacing:1px}
+.sub{color:var(--text-mid);font-size:18px;margin-top:6px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.tab{flex:1 1 22%;font-family:'Press Start 2P',monospace;font-size:8px;padding:10px 2px;background:#0e1424;border:2px solid var(--border);color:var(--text-mid);text-align:center}
+.tab.on{border-color:var(--teal);color:var(--teal);background:#0a1a1a}
+.sec{font-family:'Press Start 2P',monospace;font-size:9px;color:var(--gold);margin:14px 0 8px;letter-spacing:1px}
+.card{background:var(--panel);border:2px solid var(--border);padding:10px;margin-bottom:10px}
+.card.over{border-left:5px solid var(--pink)}
+.card.soon{border-left:5px solid var(--gold)}
+.card.ok{border-left:5px solid var(--teal)}
+.card.unset{border-left:5px solid var(--text-dim)}
+.rh{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.ico{font-size:20px}
+.rn{flex:1;font-size:21px;color:#e6ecff}
+.badge{font-family:'Press Start 2P',monospace;font-size:7px;padding:5px 6px;border:2px solid var(--border-hi);color:var(--text-mid)}
+.badge.over{border-color:var(--pink);color:var(--pink)}
+.badge.soon{border-color:var(--gold);color:var(--gold)}
+.badge.ok{border-color:var(--teal);color:var(--teal)}
+.bar{height:9px;background:#0e1424;border:1px solid var(--border)}
+.bar>i{display:block;height:100%;background:var(--teal)}
+.bar>i.soon{background:var(--gold)}
+.bar>i.over{background:var(--pink)}
+.bar>i.unset{background:var(--text-dim)}
+.rinfo{color:var(--text);margin-top:6px;font-size:19px}
+.rnote{color:var(--text-mid);font-size:17px;margin-top:4px}
+.rb{display:flex;gap:8px;margin-top:8px}
+.btn{font-family:'Press Start 2P',monospace;font-size:8px;padding:10px 11px;background:#0e1424;border:2px solid var(--border-hi);color:var(--text-mid);cursor:pointer}
+.btn:active{background:#16203a}
+.btn.pri{border-color:var(--teal);color:var(--teal)}
+.btn.del{border-color:var(--pink);color:var(--pink)}
+.btn.wide{width:100%;margin-bottom:10px;padding:13px}
+.odo{text-align:center;padding:14px 10px}
+.lcd{font-family:'Press Start 2P',monospace;font-size:22px;color:var(--teal);background:#03060c;border:2px solid var(--border-hi);padding:12px 8px;letter-spacing:2px;text-shadow:0 0 8px rgba(74,240,196,.5)}
+.lcd small{font-size:10px;color:var(--text-mid)}
+.row{display:flex;gap:8px;align-items:stretch;margin-top:10px}
+.row input{flex:1}
+.hp{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.hp b{font-family:'Press Start 2P',monospace;font-size:8px;color:var(--pink);font-weight:normal;min-width:60px}
+.hp .bar{flex:1;height:12px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.stat{background:var(--panel);border:2px solid var(--border);padding:8px}
+.stat .v{font-family:'Press Start 2P',monospace;font-size:11px;color:var(--teal);margin-top:6px}
+.stat .l{color:var(--text-mid);font-size:17px}
+.li{background:var(--panel);border:2px solid var(--border);padding:9px;margin-bottom:8px}
+.li .t{display:flex;justify-content:space-between;gap:8px;color:#e6ecff;font-size:21px}
+.li .t span:last-child{color:var(--gold);white-space:nowrap}
+.li .m{color:var(--text-mid);font-size:17px;margin-top:3px}
+.li .n{color:var(--text);font-size:18px;margin-top:4px;white-space:pre-wrap}
+.empty{color:var(--text-dim);text-align:center;padding:18px 0}
+.kv{display:flex;justify-content:space-between;gap:10px;padding:4px 0;border-bottom:1px dashed var(--border)}
+.kv span:first-child{color:var(--text-mid)}
+.kv span:last-child{text-align:right;color:#e6ecff}
+.ref li{margin:0 0 5px 18px;font-size:19px}
+.ref ul{list-style:square;color:var(--teal)}
+.ref li span{color:var(--text)}
+.cbar{margin:7px 0}
+.cbar .h{display:flex;justify-content:space-between;font-size:18px}
+.chk{display:flex;gap:8px;align-items:flex-start;padding:6px 0;font-size:19px}
+.chk.done span{color:var(--text-dim);text-decoration:line-through}
+.chk input{width:22px;height:22px;margin-top:1px;flex:none}
+.pill{display:inline-block;font-family:'Press Start 2P',monospace;font-size:7px;padding:4px 6px;border:2px solid var(--pink);color:var(--pink)}
+.pill.solved{border-color:var(--teal);color:var(--teal)}
+input,select,textarea{width:100%;background:#03060c;border:2px solid var(--border-hi);color:#e6ecff;font-family:'VT323',monospace;font-size:20px;padding:9px;border-radius:0;-webkit-appearance:none;appearance:none}
+input[type=checkbox]{width:22px;height:22px;-webkit-appearance:checkbox;appearance:auto}
+textarea{resize:vertical;min-height:70px}
+input.bad,select.bad,textarea.bad{border-color:var(--pink)}
+.modal{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(3,5,10,.9);z-index:50;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:16px 12px}
+.modal.open{display:block}
+.mbox{max-width:460px;margin:0 auto;background:var(--panel);border:2px solid var(--teal);padding:14px}
+.mt{font-family:'Press Start 2P',monospace;font-size:10px;color:var(--teal);margin-bottom:12px;line-height:1.5}
+.fld{margin-bottom:10px}
+.fld label{display:block;font-family:'Press Start 2P',monospace;font-size:7px;color:var(--text-mid);margin-bottom:5px;line-height:1.5}
+.fld label.chk{font-family:'VT323',monospace;font-size:19px;color:var(--text)}
+.mbtns{display:flex;gap:8px;margin-top:14px}
+.mbtns .btn{flex:1}
+.hint{color:var(--text-dim);font-size:17px;margin-top:6px}
+.foot{text-align:center;color:var(--text-dim);font-size:16px;margin-top:20px}
+* { touch-action: manipulation; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div id="hdr"></div>
+  <div class="tabs" id="tabs">
+    <button class="tab" data-t="dash" onclick="setTab('dash')">DASH</button>
+    <button class="tab" data-t="service" onclick="setTab('service')">SERVICE</button>
+    <button class="tab" data-t="tyres" onclick="setTab('tyres')">TYRES</button>
+    <button class="tab" data-t="fuel" onclick="setTab('fuel')">FUEL</button>
+    <button class="tab" data-t="costs" onclick="setTab('costs')">COSTS</button>
+    <button class="tab" data-t="issues" onclick="setTab('issues')">ISSUES</button>
+    <button class="tab" data-t="info" onclick="setTab('info')">INFO</button>
+  </div>
+  <div id="view"></div>
+  <div class="foot">data stays on this device (localStorage). Use INFO > BACKUP to keep a copy.</div>
+</div>
+<div class="modal" id="modal"></div>
+
+<script>
+var KEY='bmw_garage_v1';
+var CATS=['Service','Tyres','Repairs','Accessories','Admin','Other'];
+var MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6);}
+function pad(n){return String(n).padStart(2,'0');}
+function fmtD(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());}
+function today(){return fmtD(new Date());}
+function parseD(s){var p=s.split('-').map(Number);return new Date(p[0],p[1]-1,p[2]);}
+function addMonths(s,n){var d=parseD(s);var day=d.getDate();d.setDate(1);d.setMonth(d.getMonth()+n);var last=new Date(d.getFullYear(),d.getMonth()+1,0).getDate();d.setDate(Math.min(day,last));return fmtD(d);}
+function addDays(s,n){var d=parseD(s);d.setDate(d.getDate()+n);return fmtD(d);}
+function daysBetween(a,b){return Math.round((parseD(b)-parseD(a))/86400000);}
+function nf(n){return Math.round(n).toLocaleString('en-US');}
+function money(n){return '\u20ac'+Number(n||0).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function dfmt(s){var d=parseD(s);return d.getDate()+' '+MON[d.getMonth()]+' '+d.getFullYear();}
+function mfmt(s){var d=parseD(s);return MON[d.getMonth()]+' '+d.getFullYear();}
+function has(x){return x!=null&&x!=='';}
+
+/* ---------- seed data (from our conversations) ---------- */
+function seed(){
+  return {
+    v:3,
+    car:{model:'BMW 118i F40 M Sport',engine:'B38 1.5 turbo, 3 cyl petrol',gearbox:'AISIN automatic',wheels:'18 inch',registered:'2022-11',vin:'',plate:'',ratePerYear:16500},
+    odo:[{d:'2026-04-01',km:60000,approx:true},{d:'2026-11-01',km:65000,approx:true}],
+    reminders:[
+      {id:'oil',ico:'\ud83d\udee2\ufe0f',name:'Engine oil + filter',cat:'Service',everyKm:15000,everyMonths:12,lastKm:null,lastDate:null,note:'Suggested interval, more conservative than BMW own CBS. Check the BMW app Service section. Oil: BMW LL-17 0W-20. Last change not logged yet: tap DONE or EDIT.'},
+      {id:'rot',ico:'\ud83d\udede',name:'Tyre rotation',cat:'Tyres',everyKm:8000,lastKm:65000,lastDate:'2026-11-01',note:'Every 8-10k km, front to back on the same side only. First one around May-Jun 2027.'},
+      {id:'press',ico:'\ud83d\udca8',name:'Tyre pressure (cold)',cat:'Tyres',everyMonths:1,lastKm:null,lastDate:null,note:'Check cold, once a month. Log it in TYRES.'},
+      {id:'align',ico:'\ud83e\udded',name:'Wheel alignment (KDS)',cat:'Tyres',everyMonths:12,lastKm:65000,lastDate:'2026-11-01',note:'Done Nov 2026. Ask for the before/after report.'},
+      {id:'rev',ico:'\ud83d\udccb',name:'Revisione (inspection)',cat:'Admin',everyMonths:24,lastKm:65000,lastDate:'2026-11-01',note:'First one done Nov 2026, then every 2 years.'},
+      {id:'lojack',ico:'\ud83d\udce1',name:'LoJack SVR renewal',cat:'Admin',everyMonths:12,lastKm:null,lastDate:'2025-11-30',note:'Service expires every November. Still to renew in Dec 2026: tap DONE once renewed.'},
+      {id:'gbox',ico:'\u2699\ufe0f',name:'Gearbox oil (AISIN)',cat:'Service',atKm:80000,warnKm:60000,note:'Suggested window 60-80k km, not from BMW documents. Confirm with the workshop.'},
+      {id:'belt',ico:'\u26d3\ufe0f',name:'Accessory belt (inspect)',cat:'Service',atKm:100000,warnKm:80000,note:'Inspect around 80-100k km, replace only if worn or cracked (suggested, not BMW-verified). Not covered by Service Inclusive.'},
+      {id:'brakef',ico:'\ud83d\uded1',name:'Brake fluid',cat:'Service',everyMonths:24,lastKm:null,lastDate:null,note:'Suggested: BMW is time-based (24 months, the first one can be 36). Check the BMW app for your due date.'},
+      {id:'wipers',ico:'\ud83c\udf27\ufe0f',name:'Wiper blades',cat:'Accessories',everyMonths:12,lastKm:null,lastDate:null,note:'Bosch Aerotwin A818S (front), A351H (rear).'},
+      {id:'cabin',ico:'\ud83c\udf2c\ufe0f',name:'Cabin filter',cat:'Service',everyMonths:12,everyKm:20000,lastKm:null,lastDate:null,note:'Suggested interval. The BMW microfilter is often about every 2 years. Check the BMW app.'},
+      {id:'sd',ico:'\ud83d\udcf9',name:'Dashcam SD format',cat:'Accessories',everyMonths:1,lastKm:null,lastDate:null,note:'Nextbase 622GW. Good habit: format the card in the camera regularly.'},
+      {id:'ins',ico:'\ud83d\udee1\ufe0f',name:'Insurance renewal',cat:'Admin',everyMonths:12,lastKm:null,lastDate:null,note:'Set your last renewal date.'},
+      {id:'bollo',ico:'\ud83e\uddfe',name:'Bollo (road tax)',cat:'Admin',everyMonths:12,lastKm:null,lastDate:null,note:'Set your last payment date.'}
+    ],
+    services:[
+      {id:'s1',d:'2026-04-01',approx:true,km:60000,rid:'',rname:'',extra:'Liqui Moly injection cleaner (SKU 1803)',cat:'Service',cost:null,place:'DIY',notes:'Poured with a funnel into the capless filler. Exact day not recorded.'},
+      {id:'s2',d:'2026-05-06',km:null,rid:'',rname:'',extra:'Nextbase 622GW Elite Package + Hardwire Kit',cat:'Accessories',cost:323,place:'Nextbase website',notes:'Includes rear cam and 256GB SD.'},
+      {id:'s3',d:'2026-05-06',km:null,rid:'',rname:'',extra:'Dashcam professional installation',cat:'Accessories',cost:150,place:'Grimaldi Antifurti Satellitari, Milan',notes:''},
+      {id:'s4',d:'2026-11-01',approx:true,km:65000,rid:'',rname:'',extra:'4x Michelin CrossClimate 3 Sport 225/40 R18, fitted',cat:'Tyres',cost:652.21,place:'BMW workshop, Milan',notes:'Replaced Hankook Kinergy 4S (front shoulders worn). Cost includes fitting. Exact day not recorded.'},
+      {id:'s5',d:'2026-11-01',approx:true,km:65000,rid:'align',rname:'Wheel alignment (KDS)',extra:'',cat:'Tyres',cost:109.80,place:'BMW workshop, Milan',notes:''},
+      {id:'s6',d:'2026-11-01',approx:true,km:65000,rid:'rev',rname:'Revisione (inspection)',extra:'',cat:'Admin',cost:79.02,place:'BMW workshop, Milan',notes:'First revisione.'}
+    ],
+    fuel:[],
+    tyres:{name:'Michelin CrossClimate 3 Sport',size:'225/40 R18',fitDate:'2026-11-01',fitKm:65000,cost:652.21,place:'BMW workshop, Milan',fT:null,rT:null,prev:'Hankook Kinergy 4S all-season, replaced at about 65,000 km with worn front shoulders.'},
+    pressure:[],
+    issues:[
+      {id:'i1',d:'2026-12-23',km:null,title:'Cracking noise near passenger door (suspect dashcam cable)',status:'open',notes:'Dec 2026: the tailgate ticking on cobbles is gone. Now a small cracking/tickling noise from near the passenger door. Suspect the dashcam hardwire cable (fuse box is behind the glovebox, passenger side). Earlier factors considered: cold weather, new tyres.',list:[{t:'Tailgate ticking on cobbles: gone',done:true},{t:'Press/tap along passenger A-pillar trim, dash top, headliner edge and door seal (driver and passenger swap)',done:false},{t:'Check the cable where it leaves the camera and enters the headliner: fully tucked behind trim?',done:false},{t:'Wrap the cable in fleece/felt tape where it touches plastic',done:false},{t:'Clean and treat the passenger door seal with rubber conditioner',done:false},{t:'If it stays tied to the cable: back to Grimaldi to reroute',done:false}]},
+      {id:'i2',d:'2026-05-06',km:null,title:'Dashcam freezes / black screen with red LED',status:'open',notes:'Firmware 12.6 came preinstalled. Nextbase support denied known issues. About 2 h of USB testing at home with no freezes, so it looks tied to the car (heat or power). Status unknown: update me.',list:[{t:'Option: downgrade to FW 11.1 (FW and LD files in the SD root)',done:false}]}
+    ],
+    notes:''
+  };
+}
+var S=load();
+function load(){
+  try{var raw=localStorage.getItem(KEY);if(raw){var o=JSON.parse(raw);var d=seed();if(!o.v||o.v<2){(o.issues||[]).forEach(function(i){if(i.id==='i1'&&i.title==='Ticking from tailgate area on cobbles'){var n=seed().issues[0];for(var k in n)i[k]=n[k];}});o.v=2;}if(o.v<3){var NM={"oil": {"old": "BMW LL-17 0W-20. Every 15-20k km or 12 months. Last change not logged yet: tap DONE or EDIT.", "note": "Suggested interval, more conservative than BMW own CBS. Check the BMW app Service section. Oil: BMW LL-17 0W-20. Last change not logged yet: tap DONE or EDIT."}, "gbox": {"old": "Window 60-80k km.", "note": "Suggested window 60-80k km, not from BMW documents. Confirm with the workshop."}, "belt": {"old": "Replace around 80-100k km. Not covered by Service Inclusive. (Timing is a chain, not a belt.)", "note": "Inspect around 80-100k km, replace only if worn or cracked (suggested, not BMW-verified). Not covered by Service Inclusive."}, "brakef": {"old": "Typical 2-year interval. No date logged yet.", "note": "Suggested: BMW is time-based (24 months, the first one can be 36). Check the BMW app for your due date."}, "cabin": {"old": "Suggested interval, edit as needed.", "note": "Suggested interval. The BMW microfilter is often about every 2 years. Check the BMW app."}};(o.reminders||[]).forEach(function(r){var m=NM[r.id];if(m&&r.note===m.old){r.note=m.note;if(r.id==='belt'&&r.name==='Accessory belt')r.name='Accessory belt (inspect)';}});o.v=3;}for(var k in d){if(o[k]===undefined)o[k]=d[k];}return o;}}catch(e){}
+  return seed();
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+
+/* ---------- core logic ---------- */
+function lastOdoEntry(){var b=null;S.odo.forEach(function(o){if(!b||o.km>b.km)b=o;});return b;}
+function lastOdo(){var b=lastOdoEntry();return b?b.km:0;}
+function curOdo(){var b=lastOdoEntry();if(!b)return 0;var dd=Math.max(0,daysBetween(b.d,today()));return b.km+kmRate().kpd*dd;}
+function bumpOdo(km,d){if(km!=null&&km>lastOdo()){S.odo.push({d:d||today(),km:km});}}
+function kmRate(){
+  var pts=S.odo.filter(function(o){return !o.approx;}).sort(function(a,b){return a.d<b.d?-1:1;});
+  if(pts.length>=2){var a=pts[0],b=pts[pts.length-1];var dd=daysBetween(a.d,b.d);if(dd>=60&&b.km>a.km)return {kpd:(b.km-a.km)/dd,src:'from your log'};}
+  return {kpd:(S.car.ratePerYear||16500)/365,src:'default '+nf(S.car.ratePerYear||16500)+' km/yr'};
+}
+function evalR(r){
+  var odo=curOdo(),t=today(),kr=kmRate(),kpd=kr.kpd;
+  var dueKm=has(r.atKm)?Number(r.atKm):(has(r.everyKm)&&has(r.lastKm)?Number(r.lastKm)+Number(r.everyKm):null);
+  var dueDate=r.dueDate?r.dueDate:(has(r.everyMonths)&&r.lastDate?addMonths(r.lastDate,Number(r.everyMonths)):null);
+  var kmLeft=dueKm!=null?dueKm-odo:null;
+  var dayLeft=dueDate?daysBetween(t,dueDate):null;
+  var warnMargin=(has(r.warnKm)&&dueKm!=null)?dueKm-Number(r.warnKm):1500;
+  var warnDays=(has(r.everyMonths)&&Number(r.everyMonths)<=1)?7:30;
+  var status='unset';
+  if(dueKm!=null||dueDate){
+    status='ok';
+    if((kmLeft!=null&&kmLeft<=warnMargin)||(dayLeft!=null&&dayLeft<=warnDays))status='soon';
+    if((kmLeft!=null&&kmLeft<=0)||(dayLeft!=null&&dayLeft<=0))status='over';
+  }
+  var pk=0,pd=0;
+  if(dueKm!=null){var base=has(r.lastKm)?Number(r.lastKm):0;var span=dueKm-base;pk=span>0?(odo-base)/span:1;}
+  if(dueDate){if(r.lastDate){var sp=daysBetween(r.lastDate,dueDate);pd=sp>0?daysBetween(r.lastDate,t)/sp:1;}else{pd=1-Math.min(Math.max(dayLeft,0),365)/365;}}
+  var pct=Math.max(0,Math.min(1,Math.max(pk,pd)));
+  var kmDays=kmLeft!=null?kmLeft/kpd:1e9,dd=dayLeft!=null?dayLeft:1e9;
+  var urgency=Math.min(kmDays,dd);
+  var parts=[];
+  if(dueKm!=null){
+    var s=nf(dueKm)+' km ';
+    if(kmLeft>0){s+='('+nf(kmLeft)+' left, est. '+mfmt(addDays(t,Math.round(kmLeft/kpd)))+')';}else{s+='('+nf(-kmLeft)+' km over)';}
+    parts.push(s);
+  }
+  if(dueDate){parts.push(dfmt(dueDate)+' ('+(dayLeft>=0?dayLeft+' d left':(-dayLeft)+' d over')+')');}
+  var line=parts.length?'Due: '+parts.join(' or '):'Set last done date/km or a target to start tracking';
+  var last='';
+  if(r.lastDate||has(r.lastKm)){last='Last: '+(r.lastDate?dfmt(r.lastDate):'?')+(has(r.lastKm)?' at '+nf(r.lastKm)+' km':'');}
+  return {status:status,pct:pct,urgency:urgency,line:line,last:last,dueKm:dueKm,dueDate:dueDate};
+}
+function rank(s){return {over:0,soon:1,ok:2,unset:3}[s];}
+function remById(id){for(var i=0;i<S.reminders.length;i++)if(S.reminders[i].id===id)return S.reminders[i];return null;}
+function svcTitle(s){return (s.rname||'')+((s.rname&&s.extra)?' - ':'')+(s.extra||'')||'Service';}
+function svcDate(s){return s.approx?mfmt(s.d)+' (approx)':dfmt(s.d);}
+function logService(e){
+  e.id=e.id||uid();
+  S.services.push(e);
+  if(e.rid){
+    var r=remById(e.rid);
+    if(r&&(!r.lastDate||e.d>=r.lastDate)){
+      r.lastDate=e.d;
+      r.lastKm=e.km!=null?e.km:Math.round(curOdo()/100)*100;
+      if(has(r.atKm)&&!has(r.everyKm))r.atKm=null;
+      if(has(r.everyMonths))r.dueDate=null;
+    }
+  }
+  bumpOdo(e.km,e.d);
+}
+
+/* ---------- modal form ---------- */
+var MODAL=null;
+function openForm(title,fields,vals,onSave,onDel){
+  MODAL={fields:fields,onSave:onSave};
+  var body=fields.map(function(f){
+    var v=vals[f.k],id='f_'+f.k,inp;
+    if(f.t==='select'){inp='<select id="'+id+'">'+f.opts.map(function(o){return '<option value="'+esc(o[0])+'"'+(String(v==null?'':v)===String(o[0])?' selected':'')+'>'+esc(o[1])+'</option>';}).join('')+'</select>';}
+    else if(f.t==='textarea'){inp='<textarea id="'+id+'" rows="3">'+esc(v)+'</textarea>';}
+    else if(f.t==='check'){return '<div class="fld"><label class="chk"><input type="checkbox" id="'+id+'"'+(v?' checked':'')+'> '+esc(f.label)+'</label></div>';}
+    else{inp='<input id="'+id+'" type="'+(f.t==='date'?'date':'text')+'"'+(f.t==='number'?' inputmode="decimal"':'')+' value="'+esc(v)+'" placeholder="'+esc(f.ph||'')+'" autocomplete="off">';}
+    return '<div class="fld"><label for="'+id+'">'+esc(f.label)+'</label>'+inp+'</div>';
+  }).join('');
+  $('modal').innerHTML='<div class="mbox"><div class="mt">'+esc(title)+'</div>'+body+'<div class="mbtns"><button class="btn" onclick="closeForm()">CANCEL</button><button class="btn pri" onclick="saveForm()">SAVE</button></div>'+(onDel?'<div class="mbtns"><button class="btn del" onclick="delForm()">DELETE</button></div>':'')+'</div>';
+  MODAL.onDel=onDel||null;
+  $('modal').classList.add('open');
+  $('modal').scrollTop=0;
+}
+function closeForm(){$('modal').classList.remove('open');$('modal').innerHTML='';MODAL=null;}
+function delForm(){if(MODAL&&MODAL.onDel&&confirm('Delete this entry?')){MODAL.onDel();closeForm();save();render();}}
+function saveForm(){
+  if(!MODAL)return;
+  var out={},ok=true;
+  MODAL.fields.forEach(function(f){
+    var el=$('f_'+f.k),v;
+    if(f.t==='check'){out[f.k]=el.checked;return;}
+    v=el.value.trim();el.classList.remove('bad');
+    if(f.t==='number'){v=v===''?null:parseFloat(v.replace(',','.'));if(v!==null&&isNaN(v))v=null;}
+    else if(f.t==='date'&&v==='')v=null;
+    if(f.req&&(v===null||v==='')){el.classList.add('bad');ok=false;}
+    out[f.k]=v;
+  });
+  if(!ok)return;
+  var res=MODAL.onSave(out);
+  if(res===false)return;
+  closeForm();save();render();
+}
+
+/* ---------- reminders ---------- */
+function remFields(){return [
+  {k:'name',label:'NAME',req:1},
+  {k:'everyKm',label:'EVERY (KM)',t:'number'},
+  {k:'everyMonths',label:'EVERY (MONTHS)',t:'number'},
+  {k:'lastKm',label:'LAST DONE AT (KM)',t:'number'},
+  {k:'lastDate',label:'LAST DONE ON',t:'date'},
+  {k:'atKm',label:'OR FIXED TARGET (KM)',t:'number'},
+  {k:'warnKm',label:'WARN FROM (KM, with fixed target)',t:'number'},
+  {k:'dueDate',label:'OR FIXED DUE DATE',t:'date'},
+  {k:'cat',label:'COST CATEGORY',t:'select',opts:CATS.map(function(c){return [c,c];})},
+  {k:'note',label:'NOTE',t:'textarea'}
+];}
+function editR(id){
+  var r=remById(id);
+  openForm('EDIT: '+r.name,remFields(),r,function(o){
+    for(var k in o)r[k]=o[k];
+  },function(){S.reminders=S.reminders.filter(function(x){return x.id!==id;});});
+}
+function addR(){
+  openForm('NEW REMINDER',remFields(),{cat:'Service'},function(o){
+    o.id=uid();o.ico='\ud83d\udd27';S.reminders.push(o);
+  });
+}
+function doneR(id){
+  var r=remById(id);
+  openForm('DONE: '+r.name,[
+    {k:'d',label:'DATE',t:'date',req:1},
+    {k:'km',label:'KM (from BMW app)',t:'number'},
+    {k:'cost',label:'COST (EUR, optional)',t:'number'},
+    {k:'place',label:'WHERE'},
+    {k:'notes',label:'NOTES',t:'textarea'}
+  ],{d:today(),km:null},function(o){
+    logService({d:o.d,km:o.km,rid:r.id,rname:r.name,extra:'',cat:r.cat||'Other',cost:o.cost,place:o.place,notes:o.notes});
+  });
+}
+/* ---------- views ---------- */
+var TAB='dash';
+function setTab(t){TAB=t;render();window.scrollTo(0,0);}
+function header(){
+  var c=S.car;
+  return '<h1>GARAGE</h1><div class="sub">'+esc(c.model)+' // '+esc(c.engine)+'</div>';
+}
+function render(){
+  var tabs=document.querySelectorAll('.tab');
+  for(var i=0;i<tabs.length;i++)tabs[i].classList.toggle('on',tabs[i].getAttribute('data-t')===TAB);
+  $('hdr').innerHTML=header();
+  var fn={dash:rDash,service:rService,tyres:rTyres,fuel:rFuel,costs:rCosts,issues:rIssues,info:rInfo}[TAB];
+  $('view').innerHTML=fn();
+}
+function remCard(r,e){
+  var badge={over:'OVERDUE',soon:'SOON',ok:'OK',unset:'NOT SET'}[e.status];
+  return '<div class="card '+e.status+'"><div class="rh"><span class="ico">'+(r.ico||'')+'</span><span class="rn">'+esc(r.name)+'</span><span class="badge '+e.status+'">'+badge+'</span></div>'
+    +'<div class="bar"><i class="'+e.status+'" style="width:'+Math.round(e.pct*100)+'%"></i></div>'
+    +'<div class="rinfo">'+esc(e.line)+'</div>'
+    +(e.last?'<div class="rnote">'+esc(e.last)+'</div>':'')
+    +(r.note?'<div class="rnote">'+esc(r.note)+'</div>':'')
+    +'<div class="rb"><button class="btn pri" onclick="doneR(\''+r.id+'\')">DONE</button><button class="btn" onclick="editR(\''+r.id+'\')">EDIT</button></div></div>';
+}
+function rDash(){
+  var odo=curOdo(),kr=kmRate(),kpd=kr.kpd;
+  var items=S.reminders.map(function(r){return {r:r,e:evalR(r)};}).sort(function(a,b){return rank(a.e.status)-rank(b.e.status)||a.e.urgency-b.e.urgency;});
+  var sc=0,n=0;
+  items.forEach(function(x){if(x.e.status==='unset')return;n++;sc+=x.e.status==='ok'?1:(x.e.status==='soon'?0.6:0);});
+  var hp=n?Math.round(sc/n*100):100;
+  var over=items.filter(function(x){return x.e.status==='over';}).length,soon=items.filter(function(x){return x.e.status==='soon';}).length;
+  var h='<div class="rnote" style="margin-bottom:10px">Km figures are estimates (~'+nf(kpd*365)+' km/yr, '+esc(kr.src)+'). The BMW app has the real odometer: type the km when you log a service, fill-up or pressure check and the estimates reset.</div>';
+  h+='<div class="card"><div class="hp"><b>UPKEEP</b><div class="bar"><i class="'+(hp>=80?'':(hp>=50?'soon':'over'))+'" style="width:'+hp+'%"></i></div><b style="color:var(--teal)">'+hp+'%</b></div>'
+    +'<div class="rnote">'+over+' overdue, '+soon+' due soon, '+(items.length-over-soon-items.filter(function(x){return x.e.status==='unset';}).length)+' ok</div></div>';
+  h+='<div class="sec">// UPCOMING MAINTENANCE</div>';
+  var active=items.filter(function(x){return x.e.status!=='unset';}),unset=items.filter(function(x){return x.e.status==='unset';});
+  h+=active.map(function(x){return remCard(x.r,x.e);}).join('');
+  if(unset.length){
+    h+='<div class="sec">// TO CONFIGURE</div>';
+    h+=unset.map(function(x){return remCard(x.r,x.e);}).join('');
+  }
+  h+='<button class="btn wide" onclick="addR()">+ ADD REMINDER</button>';
+  return h;
+}
+function rService(){
+  var list=S.services.slice().sort(function(a,b){return a.d<b.d?1:(a.d>b.d?-1:0);});
+  var tot=0;list.forEach(function(s){tot+=s.cost||0;});
+  var h='<div class="sec">// SERVICE LOG</div><button class="btn pri wide" onclick="addService()">+ LOG SERVICE / PURCHASE</button>';
+  h+='<div class="rnote" style="margin-bottom:8px">'+list.length+' entries, '+money(tot)+' logged</div>';
+  if(!list.length)h+='<div class="empty">Nothing logged yet.</div>';
+  h+=list.map(function(s){
+    return '<div class="li"><div class="t"><span>'+esc(svcTitle(s))+'</span><span>'+(s.cost!=null?money(s.cost):'')+'</span></div>'
+      +'<div class="m">'+esc(svcDate(s))+(s.km!=null?' | '+nf(s.km)+' km':'')+' | '+esc(s.cat||'Other')+(s.place?' | '+esc(s.place):'')+'</div>'
+      +(s.notes?'<div class="n">'+esc(s.notes)+'</div>':'')
+      +'<div class="rb"><button class="btn" onclick="editService(\''+s.id+'\')">EDIT</button></div></div>';
+  }).join('');
+  return h;
+}
+function svcFields(){return [
+  {k:'d',label:'DATE',t:'date',req:1},
+  {k:'km',label:'KM (from BMW app, optional)',t:'number',ph:'optional'},
+  {k:'rid',label:'TYPE',t:'select',opts:[['','Other / custom']].concat(S.reminders.map(function(r){return [r.id,r.name];}))},
+  {k:'extra',label:'TITLE / DETAIL'},
+  {k:'cat',label:'CATEGORY',t:'select',opts:[['auto','Auto']].concat(CATS.map(function(c){return [c,c];}))},
+  {k:'cost',label:'COST (EUR)',t:'number'},
+  {k:'place',label:'WHERE'},
+  {k:'notes',label:'NOTES',t:'textarea'}
+];}
+function svcApply(o,target){
+  var r=o.rid?remById(o.rid):null;
+  if(!r&&!o.extra){$('f_extra').classList.add('bad');return false;}
+  target.d=o.d;target.km=o.km;target.rid=r?r.id:'';target.rname=r?r.name:'';target.extra=o.extra||'';
+  target.cat=o.cat==='auto'?(r?(r.cat||'Other'):'Other'):o.cat;
+  target.cost=o.cost;target.place=o.place;target.notes=o.notes;target.approx=false;
+  return true;
+}
+function addService(){
+  openForm('LOG SERVICE',svcFields(),{d:today(),km:null,cat:'auto',rid:''},function(o){
+    var e={};if(svcApply(o,e)===false)return false;logService(e);
+  });
+}
+function editService(id){
+  var s=S.services.filter(function(x){return x.id===id;})[0];
+  var v={};for(var k in s)v[k]=s[k];v.cat='auto'===v.cat?'auto':v.cat;
+  openForm('EDIT SERVICE',svcFields(),v,function(o){
+    if(svcApply(o,s)===false)return false;
+    if(s.rid){var r=remById(s.rid);if(r&&(!r.lastDate||s.d>=r.lastDate)){r.lastDate=s.d;if(s.km!=null)r.lastKm=s.km;}}
+    bumpOdo(s.km,s.d);
+  },function(){S.services=S.services.filter(function(x){return x.id!==id;});});
+}
+
+/* tyres */
+function pressCell(v,tgt){
+  if(v==null)return '-';
+  var c='';if(tgt!=null){c=Math.abs(v-tgt)<=0.15?'color:var(--teal)':'color:var(--gold)';}
+  return '<span style="'+c+'">'+v.toFixed(1)+'</span>';
+}
+function rTyres(){
+  var t=S.tyres,odo=curOdo();
+  var onSet=has(t.fitKm)?odo-t.fitKm:null;
+  var age=t.fitDate?Math.max(0,Math.round(daysBetween(t.fitDate,today())/30.4)):null;
+  var rot=remById('rot');var re=rot?evalR(rot):null;
+  var h='<div class="sec">// CURRENT SET</div><div class="card"><div class="rn">'+esc(t.name)+'</div>'
+   +'<div class="kv"><span>Size</span><span>'+esc(t.size)+'</span></div>'
+   +'<div class="kv"><span>Fitted</span><span>'+(t.fitDate?dfmt(t.fitDate):'-')+(has(t.fitKm)?' at '+nf(t.fitKm)+' km':'')+'</span></div>'
+   +'<div class="kv"><span>Driven on set</span><span>'+(onSet!=null?'~'+nf(onSet)+' km (est.)':'-')+(age!=null?' | '+age+' mo':'')+'</span></div>'
+   +'<div class="kv"><span>Cost (incl. fitting)</span><span>'+(has(t.cost)?money(t.cost):'-')+'</span></div>'
+   +'<div class="kv"><span>Fitter</span><span>'+esc(t.place||'-')+'</span></div>'
+   +'<div class="kv"><span>Target front / rear</span><span>'+(has(t.fT)?t.fT.toFixed(1):'?')+' / '+(has(t.rT)?t.rT.toFixed(1):'?')+' bar</span></div>'
+   +(re?'<div class="kv"><span>Next rotation</span><span>'+esc(re.dueKm!=null?nf(re.dueKm)+' km':'-')+'</span></div>':'')
+   +(t.prev?'<div class="rnote" style="margin-top:6px">Previous: '+esc(t.prev)+'</div>':'')
+   +'<div class="hint">Target bar: see the sticker (usually driver door jamb or fuel flap).</div>'
+   +'<div class="rb"><button class="btn" onclick="editTyres()">EDIT SET</button></div></div>';
+  h+='<div class="sec">// PRESSURE LOG</div><button class="btn pri wide" onclick="addPressure()">+ LOG PRESSURE CHECK</button>';
+  var list=S.pressure.slice().sort(function(a,b){return a.d<b.d?1:-1;});
+  if(!list.length)h+='<div class="empty">No checks logged yet. Monthly, cold.</div>';
+  h+=list.map(function(p){
+    return '<div class="li"><div class="t"><span>'+dfmt(p.d)+'</span><span>'+(p.km!=null?nf(p.km)+' km':'')+'</span></div>'
+     +'<div class="m">FL '+pressCell(p.fl,t.fT)+' | FR '+pressCell(p.fr,t.fT)+' | RL '+pressCell(p.rl,t.rT)+' | RR '+pressCell(p.rr,t.rT)+' bar'+(p.cold===false?' | warm':'')+(p.tread!=null?' | tread '+p.tread+' mm':'')+'</div>'
+     +'<div class="rb"><button class="btn" onclick="editPressure(\''+p.id+'\')">EDIT</button></div></div>';
+  }).join('');
+  return h;
+}
+function editTyres(){
+  openForm('EDIT TYRE SET',[
+    {k:'name',label:'MODEL'},{k:'size',label:'SIZE'},{k:'fitDate',label:'FITTED ON',t:'date'},{k:'fitKm',label:'FITTED AT (KM)',t:'number'},
+    {k:'cost',label:'COST (EUR)',t:'number'},{k:'place',label:'FITTER'},
+    {k:'fT',label:'TARGET FRONT (BAR)',t:'number'},{k:'rT',label:'TARGET REAR (BAR)',t:'number'},
+    {k:'prev',label:'PREVIOUS SET NOTE',t:'textarea'}
+  ],S.tyres,function(o){for(var k in o)S.tyres[k]=o[k];});
+}
+function pressFields(){return [
+  {k:'d',label:'DATE',t:'date',req:1},{k:'km',label:'KM (from BMW app)',t:'number'},
+  {k:'fl',label:'FRONT LEFT (BAR)',t:'number'},{k:'fr',label:'FRONT RIGHT (BAR)',t:'number'},
+  {k:'rl',label:'REAR LEFT (BAR)',t:'number'},{k:'rr',label:'REAR RIGHT (BAR)',t:'number'},
+  {k:'tread',label:'TREAD DEPTH (MM, optional)',t:'number'},
+  {k:'cold',label:'Measured cold',t:'check'}
+];}
+function pressApply(o,p){
+  p.d=o.d;p.km=o.km;p.fl=o.fl;p.fr=o.fr;p.rl=o.rl;p.rr=o.rr;p.tread=o.tread;p.cold=o.cold;
+  var r=remById('press');if(r&&(!r.lastDate||p.d>=r.lastDate)){r.lastDate=p.d;if(p.km!=null)r.lastKm=p.km;}
+  bumpOdo(p.km,p.d);
+}
+function addPressure(){
+  openForm('LOG PRESSURE',pressFields(),{d:today(),km:null,cold:true},function(o){var p={id:uid()};pressApply(o,p);S.pressure.push(p);});
+}
+function editPressure(id){
+  var p=S.pressure.filter(function(x){return x.id===id;})[0];
+  openForm('EDIT PRESSURE',pressFields(),p,function(o){pressApply(o,p);},function(){S.pressure=S.pressure.filter(function(x){return x.id!==id;});});
+}
+
+/* fuel */
+function fuelCalc(){
+  var f=S.fuel.slice().sort(function(a,b){return a.km-b.km;});
+  var lastFull=null,acc=0,res={},sumL=0,sumD=0,last=null;
+  f.forEach(function(x){
+    if(lastFull){acc+=x.l;if(x.full){var dist=x.km-lastFull.km;if(dist>0){res[x.id]=acc/dist*100;sumL+=acc;sumD+=dist;last=acc/dist*100;}}}
+    if(x.full){lastFull=x;acc=0;}
+  });
+  var cL=0,cC=0;S.fuel.forEach(function(x){if(x.l>0&&x.cost!=null){cL+=x.l;cC+=x.cost;}});
+  var avg=sumD>0?sumL/sumD*100:null,ppl=cL>0?cC/cL:null;
+  return {res:res,avg:avg,last:last,ppl:ppl,per100:(avg!=null&&ppl!=null)?avg*ppl:null};
+}
+function rFuel(){
+  var c=fuelCalc();
+  var h='<div class="sec">// FUEL LOG</div><div class="stats">'
+   +'<div class="stat"><div class="l">AVG L/100KM</div><div class="v">'+(c.avg!=null?c.avg.toFixed(1):'-')+'</div></div>'
+   +'<div class="stat"><div class="l">LAST FILL</div><div class="v">'+(c.last!=null?c.last.toFixed(1):'-')+'</div></div>'
+   +'<div class="stat"><div class="l">AVG EUR/L</div><div class="v">'+(c.ppl!=null?c.ppl.toFixed(3):'-')+'</div></div>'
+   +'<div class="stat"><div class="l">EUR/100KM</div><div class="v">'+(c.per100!=null?c.per100.toFixed(1):'-')+'</div></div></div>';
+  h+='<button class="btn pri wide" onclick="addFuel()">+ LOG FILL-UP</button>';
+  var list=S.fuel.slice().sort(function(a,b){return a.km<b.km?1:-1;});
+  if(!list.length)h+='<div class="empty">Fill up to the click, tick FULL TANK, and the consumption appears from the 2nd full fill.</div>';
+  h+=list.map(function(x){
+    var cons=c.res[x.id];
+    return '<div class="li"><div class="t"><span>'+dfmt(x.d)+'</span><span>'+(x.cost!=null?money(x.cost):'')+'</span></div>'
+     +'<div class="m">'+nf(x.km)+' km | '+x.l.toFixed(2)+' L'+(x.cost!=null&&x.l>0?' | '+(x.cost/x.l).toFixed(3)+' EUR/L':'')+(x.full?'':' | partial')+(cons!=null?' | '+cons.toFixed(1)+' L/100km':'')+(x.notes?' | '+esc(x.notes):'')+'</div>'
+     +'<div class="rb"><button class="btn" onclick="editFuel(\''+x.id+'\')">EDIT</button></div></div>';
+  }).join('');
+  return h;
+}
+function fuelFields(){return [
+  {k:'d',label:'DATE',t:'date',req:1},{k:'km',label:'KM (from BMW app)',t:'number',req:1},
+  {k:'l',label:'LITRES',t:'number',req:1},{k:'cost',label:'TOTAL COST (EUR)',t:'number'},
+  {k:'full',label:'Full tank (filled to the click)',t:'check'},{k:'notes',label:'STATION / NOTES'}
+];}
+function addFuel(){
+  openForm('LOG FILL-UP',fuelFields(),{d:today(),km:null,full:true},function(o){
+    o.id=uid();S.fuel.push(o);bumpOdo(o.km,o.d);
+  });
+}
+function editFuel(id){
+  var x=S.fuel.filter(function(y){return y.id===id;})[0];
+  openForm('EDIT FILL-UP',fuelFields(),x,function(o){for(var k in o)x[k]=o[k];bumpOdo(x.km,x.d);},function(){S.fuel=S.fuel.filter(function(y){return y.id!==id;});});
+}
+
+/* costs */
+function allCosts(){
+  var a=[];
+  S.services.forEach(function(s){if(s.cost!=null)a.push({d:s.d,c:s.cost,cat:s.cat||'Other',km:s.km});});
+  S.fuel.forEach(function(f){if(f.cost!=null)a.push({d:f.d,c:f.cost,cat:'Fuel',km:f.km});});
+  return a;
+}
+function rCosts(){
+  var a=allCosts(),t=today(),yr=t.slice(0,4),y1=addMonths(t,-12);
+  var tot=0,ty=0,t12=0,by={};
+  a.forEach(function(x){tot+=x.c;if(x.d.slice(0,4)===yr)ty+=x.c;if(x.d>=y1)t12+=x.c;by[x.cat]=(by[x.cat]||0)+x.c;});
+  var first=S.odo.slice().sort(function(x,y){return x.d<y.d?-1:1;})[0];
+  var dist=first?lastOdo()-first.km:0,since=0;
+  if(first)a.forEach(function(x){if(x.d>=first.d)since+=x.c;});
+  var h='<div class="sec">// RUNNING COSTS</div><div class="stats">'
+   +'<div class="stat"><div class="l">ALL TIME</div><div class="v">'+money(tot)+'</div></div>'
+   +'<div class="stat"><div class="l">'+yr+'</div><div class="v">'+money(ty)+'</div></div>'
+   +'<div class="stat"><div class="l">LAST 12 MONTHS</div><div class="v">'+money(t12)+'</div></div>'
+   +'<div class="stat"><div class="l">EUR / KM</div><div class="v">'+(dist>=1000?(since/dist).toFixed(3):'-')+'</div></div></div>';
+  if(dist>=1000)h+='<div class="hint" style="margin:-4px 0 10px">EUR/km covers about '+nf(dist)+' km since '+mfmt(first.d)+' (your first odometer log). Insurance and tax are not included unless you log them.</div>';
+  h+='<div class="sec">// BY CATEGORY</div><div class="card">';
+  var cats=Object.keys(by).sort(function(x,y){return by[y]-by[x];});
+  if(!cats.length)h+='<div class="empty">No costs logged yet.</div>';
+  var colors={Fuel:'var(--blue)',Tyres:'var(--teal)',Service:'var(--gold)',Repairs:'var(--pink)',Accessories:'#b48af0',Admin:'#7a8ab0',Other:'#4a5578'};
+  cats.forEach(function(c){
+    var p=tot>0?by[c]/tot*100:0;
+    h+='<div class="cbar"><div class="h"><span>'+esc(c)+'</span><span>'+money(by[c])+' ('+Math.round(p)+'%)</span></div><div class="bar"><i style="width:'+p+'%;background:'+(colors[c]||'var(--teal)')+'"></i></div></div>';
+  });
+  h+='</div>';
+  return h;
+}
+
+/* issues */
+function rIssues(){
+  var list=S.issues.slice().sort(function(a,b){return (a.status===b.status?0:(a.status==='open'?-1:1))||(a.d<b.d?1:-1);});
+  var h='<div class="sec">// ISSUES &amp; NOISES</div><button class="btn pri wide" onclick="addIssue()">+ NEW ISSUE</button>';
+  if(!list.length)h+='<div class="empty">No issues. Nice.</div>';
+  h+=list.map(function(i){
+    var chk=(i.list||[]).map(function(c,n){return '<label class="chk'+(c.done?' done':'')+'"><input type="checkbox"'+(c.done?' checked':'')+' onchange="togChk(\''+i.id+'\','+n+')"><span>'+esc(c.t)+'</span></label>';}).join('');
+    return '<div class="card '+(i.status==='open'?'soon':'ok')+'"><div class="rh"><span class="rn">'+esc(i.title)+'</span><span class="pill '+i.status+'">'+i.status.toUpperCase()+'</span></div>'
+     +'<div class="m" style="color:var(--text-mid)">'+dfmt(i.d)+(i.km!=null?' | '+nf(i.km)+' km':'')+'</div>'
+     +(i.notes?'<div class="n" style="white-space:pre-wrap;margin-top:4px">'+esc(i.notes)+'</div>':'')
+     +(chk?'<div style="margin-top:6px">'+chk+'</div>':'')
+     +'<div class="rb"><button class="btn pri" onclick="togIssue(\''+i.id+'\')">'+(i.status==='open'?'MARK SOLVED':'REOPEN')+'</button><button class="btn" onclick="editIssue(\''+i.id+'\')">EDIT</button></div></div>';
+  }).join('');
+  return h;
+}
+function issFields(){return [
+  {k:'title',label:'TITLE',req:1},{k:'d',label:'DATE',t:'date',req:1},{k:'km',label:'KM (from BMW app)',t:'number'},
+  {k:'notes',label:'NOTES',t:'textarea'},{k:'listTxt',label:'CHECKLIST (one item per line)',t:'textarea'}
+];}
+function issApply(o,i){
+  i.title=o.title;i.d=o.d;i.km=o.km;i.notes=o.notes;
+  var old=i.list||[],lines=(o.listTxt||'').split('\n').map(function(s){return s.trim();}).filter(Boolean);
+  i.list=lines.map(function(t){var m=old.filter(function(c){return c.t===t;})[0];return {t:t,done:m?m.done:false};});
+}
+function addIssue(){openForm('NEW ISSUE',issFields(),{d:today(),km:null},function(o){var i={id:uid(),status:'open'};issApply(o,i);S.issues.push(i);});}
+function editIssue(id){
+  var i=S.issues.filter(function(x){return x.id===id;})[0];
+  var v={title:i.title,d:i.d,km:i.km,notes:i.notes,listTxt:(i.list||[]).map(function(c){return c.t;}).join('\n')};
+  openForm('EDIT ISSUE',issFields(),v,function(o){issApply(o,i);},function(){S.issues=S.issues.filter(function(x){return x.id!==id;});});
+}
+function togChk(id,n){var i=S.issues.filter(function(x){return x.id===id;})[0];i.list[n].done=!i.list[n].done;save();render();}
+function togIssue(id){var i=S.issues.filter(function(x){return x.id===id;})[0];i.status=i.status==='open'?'solved':'open';save();render();}
+
+/* info */
+function kv(a,b){return '<div class="kv"><span>'+esc(a)+'</span><span>'+esc(b)+'</span></div>';}
+function refCard(title,items){return '<div class="sec">// '+title+'</div><div class="card ref"><ul>'+items.map(function(x){return '<li><span>'+x+'</span></li>';}).join('')+'</ul></div>';}
+function rInfo(){
+  var c=S.car;
+  var h='<div class="sec">// CAR FILE</div><div class="card">'
+   +kv('Model',c.model)+kv('Engine',c.engine)+kv('Gearbox',c.gearbox)+kv('Wheels',c.wheels)
+   +kv('Registered',c.registered?(function(){var p=c.registered.split('-');return p[1]?MON[Number(p[1])-1]+' '+p[0]:c.registered;})():'-')
+   +kv('VIN',c.vin||'-')+kv('Plate',c.plate||'-')+kv('Yearly km (default)',nf(c.ratePerYear||0))
+   +'<div class="rb"><button class="btn" onclick="editCar()">EDIT CAR FILE</button></div></div>';
+  h+=refCard('SPECS &amp; FLUIDS',[
+    'Cluster: digital (DKOMBI4). Parked in a private garage about 90% of the time.',
+    'Oil: BMW LL-17 0W-20. Premium petrol. My suggested interval is 15k km or 12 months; BMW CBS allows longer, so check the BMW app.',
+    'Tyres: Michelin CrossClimate 3 Sport 225/40 R18. Pressure monthly, cold. Alignment yearly.',
+    'Wipers: Bosch Aerotwin A818S (front), A351H (rear).',
+    'Revisione: first at 4 years (Nov 2026), then every 2 years (next Nov 2028).'
+  ]);
+  h+=refCard('B38 WATCHLIST',[
+    'Wastegate rattle.',
+    'Carbon deposits on intake valves (direct injection). Only walnut blasting or Liqui Moly Ansaug System Reiniger clean them; tank additives do not.',
+    'Timing chain: no scheduled replacement from BMW. Only look into it with symptoms (cold-start rattle, timing fault codes).',
+    'Done: Apr 2026 Liqui Moly injection cleaner (SKU 1803) at about 60,000 km.'
+  ]);
+  h+=refCard('DASHCAM (NEXTBASE 622GW)',[
+    'Elite Package: rear cam + 256GB SD, plus Hardwire Kit.',
+    'Professional install 6 May 2026, Grimaldi Antifurti Satellitari, Milan.',
+    'Fuse box behind the glovebox: slot 107 (K30) for constant power, slot 78 for ACC.',
+    'Parking mode only when parked outside the garage.',
+    'Firmware 12.6 preinstalled (freezes). Downgrade to 11.1 possible: FW and LD files in the SD root.'
+  ]);
+  h+=refCard('LOJACK SVR',['Anti-theft / recovery device with its own account.','Service expires every November and must be renewed.']);
+  h+=refCard('CODING &amp; DIAGNOSTICS',[
+    'BimmerCode full version about 50 EUR one-off.',
+    'vLinker BM+ recommended for full BDC_BODY3 access (Vgate iCar Pro is not enough).',
+    'Sport Individual as the default mode needs coding.',
+    'Start/Stop cannot be disabled permanently with I-Level from March 2023 onwards.',
+    'BimmerLink for diagnostics and live data.',
+    'Factory build sheet from VIN: bimmer.work or mdecoder.com.'
+  ]);
+  h+='<div class="sec">// NOTES</div><textarea id="notesTa" rows="5" onblur="saveNotes()" placeholder="free notes...">'+esc(S.notes)+'</textarea>';
+  h+='<div class="sec">// BACKUP</div><div class="card"><div class="rnote">Export copies all data as text. Paste it back and tap IMPORT to restore (new phone, cleared Safari data).</div>'
+   +'<textarea id="bk" rows="4" style="margin-top:8px"></textarea>'
+   +'<div class="rb"><button class="btn pri" onclick="doExport()">EXPORT</button><button class="btn" onclick="doCopy()">COPY</button><button class="btn" onclick="doImport()">IMPORT</button></div>'
+   +'<div class="rb"><button class="btn del" onclick="doReset()">RESET TO START</button></div></div>';
+  return h;
+}
+function saveNotes(){S.notes=$('notesTa').value;save();}
+function editCar(){
+  openForm('EDIT CAR FILE',[
+    {k:'model',label:'MODEL'},{k:'engine',label:'ENGINE'},{k:'gearbox',label:'GEARBOX'},{k:'wheels',label:'WHEELS'},
+    {k:'registered',label:'REGISTERED (YYYY-MM)',ph:'2022-11'},{k:'vin',label:'VIN (optional)'},{k:'plate',label:'PLATE (optional)'},
+    {k:'ratePerYear',label:'DEFAULT KM PER YEAR',t:'number'}
+  ],S.car,function(o){for(var k in o)S.car[k]=o[k];});
+}
+function doExport(){$('bk').value=JSON.stringify(S);}
+function doCopy(){var t=$('bk');if(!t.value)doExport();t.focus();t.select();try{t.setSelectionRange(0,t.value.length);document.execCommand('copy');}catch(e){}}
+function doImport(){
+  var v=$('bk').value.trim();if(!v)return;
+  try{var o=JSON.parse(v);if(!o||!o.reminders||!o.car)throw 0;if(!confirm('Replace current data with this backup?'))return;S=o;save();render();}catch(e){alert('Not a valid backup.');}
+}
+function doReset(){if(confirm('Reset everything to the starting data? This deletes your logs.')){S=seed();save();render();}}
+
+/* iOS: stop pinch / gesture zoom */
+['gesturestart','gesturechange','gestureend'].forEach(function(ev){document.addEventListener(ev,function(e){e.preventDefault();},{passive:false});});
+
+render();
+</script>
+</body>
+</html>
